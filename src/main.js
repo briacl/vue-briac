@@ -2,7 +2,7 @@ import { createApp } from "vue";
 import { createWebHistory, createRouter } from "vue-router";
 
 // styles
-import "@/assets/styles/index.scss";
+import "@/assets/styles/index.css";
 
 // mouting point for the whole app
 

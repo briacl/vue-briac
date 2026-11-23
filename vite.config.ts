@@ -3,33 +3,30 @@
 © Briac & friends
 =========================================================
 This website use:
-- Vite, Vue3, FontAwesome 6, TailwindCss 3
+- Vite, Vue3, TailwindCss 4
 - And many others
 */
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-
-  plugins: [
-    vue(),
-  ],
+  plugins: [vue()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "~": path.resolve(__dirname, "./node_modules"),
-      "§": path.resolve(__dirname, "./"),
+      "@": path.resolve(dirname, "./src"),
+      "~": path.resolve(dirname, "./node_modules"),
+      "§": path.resolve(dirname, "./"),
     },
   },
   build: {
-    // minify: "terser",
-    // terserOptions: {},
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, "index.html"),
+        main: path.resolve(dirname, "index.html"),
       },
     },
   },
-  optimizeDeps: { include: ["lodash.throttle", "lodash.orderby"] },
 });
