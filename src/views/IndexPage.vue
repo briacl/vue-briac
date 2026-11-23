@@ -911,7 +911,7 @@
                   bg-white
                 "
               >
-                <i class="fat fa-drone text-xl"></i>
+                <i class="fa-solid fa-helicopter text-xl"></i>
               </div>
               <h3 class="text-3xl font-semibold">Vue aérienne</h3>
               <p class="mt-4 text-lg leading-relaxed text-slate-500">

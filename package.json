@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.22.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "@popperjs/core": "^2.11.8",
     "basiclightbox": "^5.0.4",
     "chart.js": "^4.6.1",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",
+    "@playwright/test": "^1.65.1",
     "@sctg/fontminify": "^1.0.4",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/postcss": "^4.3.5",
@@ -33,6 +35,9 @@
     "gulp": "^5.0.1",
     "gulp-append-prepend": "^1.0.9",
     "gulp-replace": "^1.1.4",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.1",
+    "pngjs": "^7.0.0",
     "postcss": "^8.5.33",
     "postcss-purgefonts": "^1.0.2",
     "sass": "^1.108.2",

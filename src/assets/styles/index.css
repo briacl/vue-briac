@@ -1,51 +1,103 @@
-@theme {
-  --color-hcfdark: #0e6835;
-  --color-hcflight: #95be1f;
-  --color-hcfcardinal: #882647;
-  --color-hcfgreen: #39B54A;
-  --color-travelerschoice: #34e0a1;
-
-  --color-ambyel-50: #ffff32;
-  --color-ambyel-100: #ffff28;
-  --color-ambyel-200: #ffff1e;
-  --color-ambyel-300: #ffff14;
-  --color-ambyel-400: #fff70a;
-  --color-ambyel-500: #ffed00;
-  --color-ambyel-600: #f5e300;
-  --color-ambyel-700: #ebd900;
-  --color-ambyel-800: #e1cf00;
-  --color-ambyel-900: #d7c500;
-
-  --color-ambblue-50: #0a94e6;
-  --color-ambblue-100: #008adc;
-  --color-ambblue-200: #097bcd;
-  --color-ambblue-300: #116cbe;
-  --color-ambblue-400: #165daf;
-  --color-ambblue-500: #1a4ea0;
-  --color-ambblue-600: #1d4090;
-  --color-ambblue-700: #1e3280;
-  --color-ambblue-800: #1e2470;
-  --color-ambblue-900: #141a66;
-
-  --color-ambred-50: #ff3244;
-  --color-ambred-100: #ff283a;
-  --color-ambred-200: #f71e30;
-  --color-ambred-300: #ed1426;
-  --color-ambred-400: #e30a1c;
-  --color-ambred-500: #d90012;
-  --color-ambred-600: #cf0008;
-  --color-ambred-700: #c50000;
-  --color-ambred-800: #bb0000;
-  --color-ambred-900: #b10000;
-
-  --color-ambgrey-50: #9ea8b1;
-  --color-ambgrey-100: #949ea7;
-  --color-ambgrey-200: #8a949d;
-  --color-ambgrey-300: #808a93;
-  --color-ambgrey-400: #768089;
-  --color-ambgrey-500: #6c767f;
-}
-
 @import "tailwindcss";
 
+/* Legacy v3 config: custom colors, spacing, sizes, fonts and plugins (forms, typography) */
 @config "../../../tailwind.config.cjs";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* v3 default breakpoints / fonts / shadows kept identical to the deployed site */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --blur: 8px;
+  --blur-sm: 4px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+
+  /* v3 default palette (v4 switched to oklch, which looks different) */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+}
+
+/* Tailwind 4 compat with v3 defaults (see official upgrade guide) */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+@utility ring {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, #3b82f6);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+@utility outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Negative inset values (v3 resolved these from "-NNN-px" keys in the config; v4 does not) */
+@utility -top-225-px { top: -225px; }
+@utility -top-160-px { top: -160px; }
+@utility -top-150-px { top: -150px; }
+@utility -top-94-px { top: -94px; }
+@utility -top-50-px { top: -50px; }
+@utility -top-29-px { top: -29px; }
+@utility -top-20-px { top: -20px; }
+@utility -left-225-px { left: -225px; }
+@utility -left-160-px { left: -160px; }
+@utility -left-150-px { left: -150px; }
+@utility -left-94-px { left: -94px; }
+@utility -left-50-px { left: -50px; }
+@utility -left-29-px { left: -29px; }
+@utility -left-20-px { left: -20px; }
+@utility -right-225-px { right: -225px; }
+@utility -right-160-px { right: -160px; }
+@utility -right-150-px { right: -150px; }
+@utility -right-94-px { right: -94px; }
+@utility -right-50-px { right: -50px; }
+@utility -right-29-px { right: -29px; }
+@utility -right-20-px { right: -20px; }
+@utility -bottom-225-px { bottom: -225px; }
+@utility -bottom-160-px { bottom: -160px; }
+@utility -bottom-150-px { bottom: -150px; }
+@utility -bottom-94-px { bottom: -94px; }
+@utility -bottom-50-px { bottom: -50px; }
+@utility -bottom-29-px { bottom: -29px; }
+@utility -bottom-20-px { bottom: -20px; }
