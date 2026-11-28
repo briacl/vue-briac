@@ -143,7 +143,7 @@ export default function CinematicHero() {
     if (reduced) {
         // Version sans mouvement : photo fixe et texte posé, pas de vidéo ni de scroll piloté.
         return (
-            <section id="top" className="relative w-full min-h-[100svh] bg-black overflow-hidden flex items-center">
+            <section className="relative w-full min-h-[100svh] bg-black overflow-hidden flex items-center">
                 <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" />
                 <div className="relative z-10 w-full px-6 py-32 text-center text-white">
                     <Headline>
@@ -156,7 +156,7 @@ export default function CinematicHero() {
     }
 
     return (
-        <section id="top" ref={ref} className="relative w-full h-[400svh]">
+        <section ref={ref} className="relative w-full h-[400svh]">
             <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-black">
                 {/* Fond : photo (poster) puis vidéo qui apparaît en fondu quand elle est prête */}
                 <motion.div style={{ scale: zoom }} className="absolute inset-0">
