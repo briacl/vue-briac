@@ -11,6 +11,11 @@ import iutImage from "@/assets/illustrations/image_d259a698-scaled.jpg";
 import datacenter from "@/assets/illustrations/datacenter-hybride.png";
 import rack from "@/assets/illustrations/rack.jpg";
 import mcfly from "@/assets/projects/mcfly.png";
+import harnesEntree from "@/assets/illustrations/piscine_harnes_accueil.jpeg";
+import harnesAerien from "@/assets/illustrations/centre-aquatique-harnes-2-scaled.jpg";
+import harnesBassin from "@/assets/illustrations/piscine_harnes_interieur.jpeg";
+import dlink28 from "@/assets/illustrations/dlink-28ports.png";
+import dlink52 from "@/assets/illustrations/dlink_52ports.webp";
 import montBlanc from "@/assets/img/briac-106.jpg";
 import miage from "@/assets/img/briac-105.jpg";
 import armancette from "@/assets/img/briac-103.jpg";
@@ -44,7 +49,8 @@ interface BadgeItem {
 type Backdrop =
     | { type: "video"; src: string; fallback: string }
     | { type: "blur"; image: string }
-    | { type: "large"; image: string };
+    | { type: "large"; image: string }
+    | { type: "photo"; image: string };
 
 interface SplitStage {
     kind: "split";
@@ -54,9 +60,15 @@ interface SplitStage {
     title: string;
     paragraphs: string[];
     bullets?: string[];
+    /** Vignettes de matériel sous les puces (photos produit sur fond blanc). */
+    hardware?: { image: string; model: string }[];
+    /** Sources des images, repliées derrière « crédits images » en bas à droite. */
+    credits?: { label: string; href: string }[];
     badgeGroups?: { label: string; items: BadgeItem[] }[];
     backdrop: Backdrop;
     card?: Card;
+    /** Plusieurs images à droite (empilées ; côte à côte sur mobile), à la place de `card`. */
+    cards?: Card[];
 }
 
 interface GalleryStage {
@@ -157,6 +169,38 @@ const STAGES: Stage[] = [
         card: { image: mcfly, alt: "Site web de McFly Parapente", href: "https://www.mcfly-parapente.com/", ratio: "16 / 9" },
     },
     {
+        // BROUILLON : texte à retoucher
+        kind: "split",
+        label: "Harnes",
+        theme: "dark",
+        kicker: "Nouvelle Piscine de Harnes · Décembre 2026",
+        title: "Stagiaire technicien réseaux",
+        paragraphs: [
+            "Dans le cadre de la mise en place de l'infrastructure réseau de la nouvelle piscine de la ville de Harnes, stage aux côtés de l'ingénieur réseau en charge du projet.",
+        ],
+        bullets: ["installation de 4 commutateurs D-Link", "configuration de ces 4 commutateurs"],
+        hardware: [
+            { image: dlink28, model: "DGS-1210-28MP" },
+            { image: dlink52, model: "DGS-1210-52" },
+        ],
+        credits: [
+            {
+                label: "La Voix du Nord, 7 avril 2025",
+                href: "https://www.lavoixdunord.fr/1573264/article/2025-04-07/harnes-une-nouvelle-piscine-qui-divise-et-une-majorite-qui-se-fissure-sur-un-air",
+            },
+            { label: "Mag de l'agglo Lens-Liévin", href: "https://mag.agglo-lenslievin.fr/piscine-harnes-extension-lievin/" },
+            {
+                label: "La Voix du Nord, 7 août 2024",
+                href: "https://www.lavoixdunord.fr/1490590/article/2024-08-07/equipements-cout-calendrier-tout-savoir-sur-le-futur-centre-aquatique-de-harnes",
+            },
+        ],
+        backdrop: { type: "photo", image: harnesEntree },
+        cards: [
+            { image: harnesAerien, alt: "Piscine de Harnes : vue aérienne du projet", ratio: "16 / 9" },
+            { image: harnesBassin, alt: "Piscine de Harnes : vue intérieure du bassin", ratio: "16 / 9" },
+        ],
+    },
+    {
         kind: "split",
         label: "Parapente",
         theme: "dark",
@@ -196,8 +240,8 @@ const STAGES: Stage[] = [
 /* Chronologie : durées en svh de défilement                           */
 /* ------------------------------------------------------------------ */
 
-// 0 = plan-titre, 1-5 = étapes en deux colonnes, 6 = galerie, 7 = finale
-const BOUNDS = [0, 100, 200, 300, 400, 500, 600, 900, 1000];
+// 0 = plan-titre, 1-6 = étapes en deux colonnes, 7 = galerie, 8 = finale
+const BOUNDS = [0, 100, 200, 300, 400, 500, 600, 700, 1000, 1100];
 const TRAVEL = BOUNDS[BOUNDS.length - 1];
 const COUNT = STAGES.length; // étapes numérotées 1..COUNT
 const LAST = COUNT; // index du dernier plan (le plan-titre a l'index 0)
@@ -215,7 +259,7 @@ function fadeWindow(i: number) {
         : { input: [s - FADE, s + FADE, e - FADE, e + FADE], output: [0, 1, 1, 0] };
 }
 
-/** Index du plan en cours pour une progression `p` de la scène (0 = plan-titre, 1 à 7 = étapes). */
+/** Index du plan en cours pour une progression `p` de la scène (0 = plan-titre, 1 à 8 = étapes). */
 export function stageIndexAt(p: number): number {
     let index = 0;
     for (let i = 1; i <= LAST; i++) if (p >= startOf(i) - 0.001) index = i;
@@ -358,6 +402,15 @@ function LargeLayer({ image }: { image: string }) {
     );
 }
 
+/** Photo nette en plein écran, assombrie pour que le texte et les images restent lisibles. */
+function PhotoLayer({ image }: { image: string }) {
+    return (
+        <div className="absolute inset-0 bg-black">
+            <img src={image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover brightness-[0.6]" />
+        </div>
+    );
+}
+
 function GalleryLayer({ stage, index, progress }: { stage: GalleryStage; index: number; progress: MotionValue<number> }) {
     const s = startOf(index);
     const e = endOf(index);
@@ -394,7 +447,7 @@ function GalleryPhoto({
     return (
         <motion.div style={{ opacity }} className="absolute inset-0">
             <motion.img src={photo.src} alt={photo.caption} style={{ scale: zoom }} className="absolute inset-0 w-full h-full object-cover" />
-            <p className="absolute top-28 right-6 md:right-16 text-xs md:text-sm tracking-[0.25em] uppercase text-white/90 text-right">
+            <p className="absolute top-28 right-6 md:right-16 text-xs md:text-sm tracking-[0.25em] font-neutra-demisc text-white/90 text-right">
                 {photo.caption}
             </p>
         </motion.div>
@@ -437,6 +490,7 @@ function StageBackdrop({
             )}
             {stage.kind === "split" && stage.backdrop.type === "blur" && <BlurLayer image={stage.backdrop.image} />}
             {stage.kind === "split" && stage.backdrop.type === "large" && <LargeLayer image={stage.backdrop.image} />}
+            {stage.kind === "split" && stage.backdrop.type === "photo" && <PhotoLayer image={stage.backdrop.image} />}
             {stage.kind === "gallery" && <GalleryLayer stage={stage} index={index} progress={progress} />}
             {stage.kind === "finale" && <FinaleLayer image={stage.image} index={index} progress={progress} />}
             {stage.kind !== "finale" && <div className={`absolute inset-0 bg-gradient-to-r ${veil} md:w-[68%] pointer-events-none`} />}
@@ -450,34 +504,62 @@ function StageBackdrop({
 /* ------------------------------------------------------------------ */
 
 /** Image de l'étape, à droite : crossfade avec les voisines, lien éventuel. */
-function StageCard({ stage, index, progress }: { stage: SplitStage; index: number; progress: MotionValue<number> }) {
+function StageCard({
+    stage,
+    index,
+    progress,
+    active,
+    onOpenImage,
+}: {
+    stage: SplitStage;
+    index: number;
+    progress: MotionValue<number>;
+    active: number;
+    onOpenImage: (src: string, alt: string) => void;
+}) {
     const { input, output } = fadeWindow(index);
     const opacity = useRamp(progress, input, output);
     const scale = useRamp(progress, [startOf(index), endOf(index)], [1.04, 1]);
-    if (!stage.card) return null;
-    const { image, alt, href, ratio = "3 / 2" } = stage.card;
-    const picture = (
-        <img
-            src={image}
-            alt={alt}
-            style={{ aspectRatio: ratio }}
-            className="w-full object-cover rounded-[2rem] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.5)]"
-        />
-    );
+    const cards = stage.cards ?? (stage.card ? [stage.card] : []);
+    if (cards.length === 0) return null;
+    const stacked = cards.length > 1;
+    // Toutes les étapes sont superposées : seule celle affichée doit recevoir les clics et le clavier.
+    const current = active === index;
+    const clickable = `block w-full min-w-0 transition-transform duration-500 hover:scale-[1.02] ${current ? "pointer-events-auto" : ""}`;
     return (
         <motion.div
             style={{ opacity, scale }}
             className="absolute left-0 right-0 top-[12%] h-[25%] md:inset-y-0 md:left-auto md:w-1/2 md:h-auto flex items-center justify-center px-6 md:px-16 pointer-events-none"
         >
-            {/* `vimeod` (app.css) : même inclinaison en perspective que les vidéos de l'accueil, dès 1024 px */}
-            <div className="w-full max-w-[560px] max-h-full vimeod">
-                {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="block pointer-events-auto transition-transform duration-500 hover:scale-[1.02]">
-                        {picture}
-                    </a>
-                ) : (
-                    picture
-                )}
+            {/* `vimeod` (app.css) : même inclinaison en perspective que les vidéos de l'accueil, dès 1024 px.
+                Images empilées : largeur bornée par la hauteur d'écran pour que la pile tienne entière. */}
+            <div className={`w-full max-h-full vimeod ${stacked ? "flex md:flex-col gap-3 md:gap-6 md:max-w-[min(520px,55svh)]" : "max-w-[560px]"}`}>
+                {cards.map(({ image, alt, href, ratio = "3 / 2" }) => {
+                    const picture = (
+                        <img
+                            src={image}
+                            alt={alt}
+                            style={{ aspectRatio: ratio }}
+                            className={`w-full min-w-0 object-cover border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.5)] ${stacked ? "rounded-2xl md:rounded-[1.75rem]" : "rounded-[2rem]"}`}
+                        />
+                    );
+                    return href ? (
+                        <a key={image} href={href} target="_blank" rel="noopener noreferrer" tabIndex={current ? 0 : -1} className={clickable}>
+                            {picture}
+                        </a>
+                    ) : (
+                        <button
+                            key={image}
+                            type="button"
+                            onClick={() => onOpenImage(image, alt)}
+                            aria-label={`Agrandir : ${alt}`}
+                            tabIndex={current ? 0 : -1}
+                            className={`cursor-zoom-in ${clickable}`}
+                        >
+                            {picture}
+                        </button>
+                    );
+                })}
             </div>
         </motion.div>
     );
@@ -507,25 +589,26 @@ function StageText({ stage, onOpenImage }: { stage: SplitStage | GalleryStage; o
     const badge = light ? "bg-zinc-900/5 border-zinc-300 text-zinc-800" : "bg-white/10 border-white/25 text-white";
     const groups = stage.kind === "split" ? stage.badgeGroups : undefined;
     const bullets = stage.kind === "split" ? stage.bullets : undefined;
+    const hardware = stage.kind === "split" ? stage.hardware : undefined;
 
     return (
         <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: -12, filter: "blur(8px)" }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="max-w-xl"
+            className="max-w-xl font-neutra-book"
         >
-            <p className={`text-xs md:text-sm uppercase tracking-widest font-semibold ${soft}`}>{stage.kicker}</p>
-            <h3 className={`mt-2 text-2xl md:text-5xl tracking-tight leading-tight ${strong}`}>
+            <p className={`text-xs md:text-sm tracking-widest font-neutra-bookitalic ${soft}`}>{stage.kicker}</p>
+            <h3 className={`mt-2 text-2xl md:text-5xl tracking-tight leading-tight font-neutra-demisc ${strong}`}>
                 <WordReveal text={stage.title} />
             </h3>
             {stage.paragraphs.map((text) => (
-                <p key={text} className={`mt-3 md:mt-5 text-sm md:text-lg font-light leading-relaxed ${soft}`}>
+                <p key={text} className={`mt-3 md:mt-5 text-sm md:text-lg font-neutra-light leading-relaxed ${soft}`}>
                     <WordReveal text={text} />
                 </p>
             ))}
             {bullets && (
-                <ul className={`mt-3 md:mt-4 list-disc pl-5 text-sm md:text-lg font-light leading-relaxed ${soft}`}>
+                <ul className={`mt-3 md:mt-4 list-disc pl-5 text-sm md:text-lg leading-relaxed ${soft}`}>
                     {bullets.map((item, i) => (
                         <motion.li
                             key={item}
@@ -537,6 +620,24 @@ function StageText({ stage, onOpenImage }: { stage: SplitStage | GalleryStage; o
                         </motion.li>
                     ))}
                 </ul>
+            )}
+            {hardware && (
+                <Appear delay={1.1} className="mt-4 md:mt-6 flex gap-3">
+                    {hardware.map(({ image, model }) => (
+                        <figure key={model} className="flex-1 min-w-0 max-w-[260px]">
+                            {/* Le cadrage 1000 × 340 coupe les marges vides au-dessus et au-dessous de l'appareil */}
+                            <button
+                                type="button"
+                                onClick={() => onOpenImage(image, `Commutateur D-Link ${model}`)}
+                                aria-label={`Agrandir : commutateur D-Link ${model}`}
+                                className="block w-full rounded-xl md:rounded-2xl bg-white p-1.5 md:p-2 cursor-zoom-in transition-transform duration-300 hover:scale-[1.03]"
+                            >
+                                <img src={image} alt={`Commutateur D-Link ${model}`} className="w-full aspect-[1000/340] object-cover" />
+                            </button>
+                            <figcaption className={`mt-1.5 text-[10px] md:text-xs tracking-widest ${faint}`}>D-Link {model}</figcaption>
+                        </figure>
+                    ))}
+                </Appear>
             )}
             {groups?.map((group, g) => (
                 <div key={group.label} className="mt-4 md:mt-6">
@@ -570,6 +671,34 @@ function StageText({ stage, onOpenImage }: { stage: SplitStage | GalleryStage; o
     );
 }
 
+/** « crédits images » très discret ; un clic déplie les liens vers les sources. */
+function ImageCredits({ credits }: { credits: { label: string; href: string }[] }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <div className="absolute right-3 bottom-2 md:right-5 md:bottom-3 z-10 flex flex-col items-end gap-1.5 font-neutra-book">
+            {open && (
+                <ul className="max-w-[80vw] rounded-xl bg-black/80 backdrop-blur px-4 py-3 text-xs leading-relaxed text-white/85 text-right">
+                    {credits.map(({ label, href }) => (
+                        <li key={href}>
+                            <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                                {label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            )}
+            <button
+                type="button"
+                onClick={() => setOpen((value) => !value)}
+                aria-expanded={open}
+                className="text-[9px] tracking-wider text-white/35 hover:text-white/70 transition-colors"
+            >
+                crédits images
+            </button>
+        </div>
+    );
+}
+
 /** Étape finale : uniquement le bouton « Contact », centré sur la photo. */
 function FinaleText() {
     return (
@@ -577,7 +706,7 @@ function FinaleText() {
             <Appear delay={0.3}>
                 <Link
                     to="/contact"
-                    className="inline-block px-8 py-3.5 rounded-full text-sm tracking-[0.2em] uppercase text-white bg-transparent border-[1.5px] border-white transition-colors duration-300 hover:bg-white hover:text-black"
+                    className="inline-block px-8 py-3.5 rounded-full text-sm tracking-[0.2em] font-neutra-demisc text-white bg-transparent border-[1.5px] border-white transition-colors duration-300 hover:bg-white hover:text-black"
                 >
                     Contact
                 </Link>
@@ -595,8 +724,8 @@ const ANCHOR_OFFSET_SVH = Math.ceil(FADE * TRAVEL) + 3;
 
 /**
  * Page d'accueil officielle — « Mon parcours, une évolution ».
- * Une scène épinglée de ~1 100 svh : plan-titre, puis 7 étapes (Multivrac, IUT, Eiffage, McFly,
- * parapente, galerie de montagne, contact). Fonds plein écran, image à droite, texte
+ * Une scène épinglée de ~1 200 svh : plan-titre, puis 8 étapes (Multivrac, IUT, Eiffage, McFly,
+ * Harnes, parapente, galerie de montagne, contact). Fonds plein écran, image à droite, texte
  * posé directement sur le fond, qui apparaît mot à mot.
  */
 export default function ParcoursScene() {
@@ -606,7 +735,7 @@ export default function ParcoursScene() {
     const [viewer, setViewer] = useState<{ src: string; alt: string } | null>(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-    const titleOpacity = useRamp(scrollYProgress, [0.07, 0.1], [1, 0]);
+    const titleOpacity = useRamp(scrollYProgress, [endOf(0) * 0.7, endOf(0)], [1, 0]);
 
     useMotionValueEvent(scrollYProgress, "change", (p) => {
         const index = stageIndexAt(p);
@@ -617,7 +746,7 @@ export default function ParcoursScene() {
         return (
             <section id="parcours" className="w-full bg-zinc-950 text-white py-24 px-6">
                 <div className="mx-auto max-w-5xl">
-                    <h2 className="text-4xl md:text-6xl tracking-tighter text-center">Mon parcours, une évolution.</h2>
+                    <h2 className="text-4xl md:text-6xl tracking-tighter text-center font-neutra-demi">Mon parcours, une évolution.</h2>
                     <ol className="mt-14 grid gap-14">
                         {STAGES.map((stage, i) => (
                             <li key={stage.label} id={`etape-${i + 1}`}>
@@ -634,9 +763,10 @@ export default function ParcoursScene() {
                                                 {t}
                                             </p>
                                         ))}
-                                        {stage.kind === "split" && stage.card && (
-                                            <img src={stage.card.image} alt={stage.card.alt} loading="lazy" className="mt-5 w-full max-w-xl aspect-[3/2] object-cover rounded-[2rem]" />
-                                        )}
+                                        {stage.kind === "split" &&
+                                            (stage.cards ?? (stage.card ? [stage.card] : [])).map((card) => (
+                                                <img key={card.image} src={card.image} alt={card.alt} loading="lazy" className="mt-5 w-full max-w-xl aspect-[3/2] object-cover rounded-[2rem]" />
+                                            ))}
                                     </>
                                 )}
                             </li>
@@ -661,7 +791,7 @@ export default function ParcoursScene() {
                     style={{ top: `${BOUNDS[i + 1] + ANCHOR_OFFSET_SVH}svh` }}
                 />
             ))}
-            {/* Ancres des photos de la galerie (la première photo est celle de `etape-6`) */}
+            {/* Ancres des photos de la galerie (la première photo est celle de `etape-7`) */}
             {GALLERY.photos.slice(1).map((photo, i) => (
                 <span
                     key={photo.src}
@@ -672,7 +802,7 @@ export default function ParcoursScene() {
                 />
             ))}
             <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-black">
-                {/* Fonds (étapes 1 à 7) */}
+                {/* Fonds (étapes 1 à 8) */}
                 {STAGES.map((stage, i) => (
                     <StageBackdrop key={stage.label} stage={stage} index={i + 1} progress={scrollYProgress} active={active} />
                 ))}
@@ -680,18 +810,25 @@ export default function ParcoursScene() {
                 {/* Plan-titre */}
                 <motion.div style={{ opacity: titleOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
                     {/* Une seule ligne ; apparition mot à mot comme les autres textes */}
-                    <h2 className="text-[5.4vw] sm:text-5xl lg:text-6xl whitespace-nowrap tracking-tighter leading-[1.05] text-white">
+                    <h2 className="text-[5.4vw] sm:text-5xl lg:text-6xl whitespace-nowrap tracking-tighter leading-[1.05] font-neutra-demi text-white">
                         <WordReveal text="Mon parcours, une" />
                         <WordReveal
                             text="évolution."
                             delayOffset={3}
-                            wordClassName="bg-gradient-to-br from-[#6db3ff] to-[#f36bf0] bg-clip-text text-transparent"
+                            wordClassName="bg-gradient-to-br from-brand-start-soft to-brand-end-soft bg-clip-text text-transparent"
                         />
                     </h2>
                 </motion.div>
 
                 {/* Images à droite */}
-                {STAGES.map((stage, i) => (stage.kind === "split" ? <StageCard key={stage.label} stage={stage} index={i + 1} progress={scrollYProgress} /> : null))}
+                {STAGES.map((stage, i) => (stage.kind === "split" ? <StageCard
+                            key={stage.label}
+                            stage={stage}
+                            index={i + 1}
+                            progress={scrollYProgress}
+                            active={active}
+                            onOpenImage={(src, alt) => setViewer({ src, alt })}
+                        /> : null))}
 
                 {/* Texte de l'étape en cours, posé sur le fond */}
                 <div
@@ -706,6 +843,7 @@ export default function ParcoursScene() {
                         {current && current.kind === "finale" && <FinaleText key={active} />}
                     </AnimatePresence>
                 </div>
+                {current?.kind === "split" && current.credits && <ImageCredits key={active} credits={current.credits} />}
             </div>
             <ImageViewer image={viewer} onClose={() => setViewer(null)} />
         </section>

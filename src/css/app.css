@@ -34,19 +34,22 @@
     src: url('../assets/fonts/Montserrat-Regular.ttf') format('truetype');
 }
 
-@font-face {
-    font-family: 'NeutrafaceText';
-    src: url('../assets/fonts/NeutrafaceText-LightItalic.otf') format('opentype');
-    font-weight: 300;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: 'NeutrafaceText';
-    src: url('../assets/fonts/NeutrafaceText-Book.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-}
+/* Neutraface Text : les 13 variantes, une famille chacune, appelées par les classes `font-neutra-*`
+   (tailwind.config.js) : font-neutra-book, font-neutra-demisc, font-neutra-bookitalic, etc.
+   Avant la mise en ligne, ne garder que les variantes réellement utilisées (poids du site). */
+@font-face { font-family: 'NeutrafaceText-Light'; src: url('../assets/fonts/NeutrafaceText-Light.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-LightItalic'; src: url('../assets/fonts/NeutrafaceText-LightItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-LightSC'; src: url('../assets/fonts/NeutrafaceText-LightSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Book'; src: url('../assets/fonts/NeutrafaceText-Book.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookItalic'; src: url('../assets/fonts/NeutrafaceText-BookItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookSC'; src: url('../assets/fonts/NeutrafaceText-BookSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookNoAmbiguity'; src: url('../assets/fonts/NeutrafaceText-BookNoAmbiguity.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Demi'; src: url('../assets/fonts/NeutrafaceText-Demi.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-DemiItalic'; src: url('../assets/fonts/NeutrafaceText-DemiItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-DemiSC'; src: url('../assets/fonts/NeutrafaceText-DemiSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Bold'; src: url('../assets/fonts/NeutrafaceText-Bold.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BoldAlt'; src: url('../assets/fonts/NeutrafaceText-BoldAlt.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BoldSC'; src: url('../assets/fonts/NeutrafaceText-BoldSC.otf') format('opentype'); }
 
 /* basicLightbox */
 .basicLightbox {

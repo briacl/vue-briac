@@ -1,6 +1,7 @@
 import forms from "@tailwindcss/forms";
 import typography from "@tailwindcss/typography";
 import { heroui } from "@heroui/react";
+import { brand } from "./src/theme/brand.js";
 
 
 export default {
@@ -14,6 +15,7 @@ export default {
         sun: "'☀️'",
       },
       colors: {
+        brand, // dégradé du site : voir src/theme/brand.js
         hcfdark: "#0e6835",
         hcflight: "#95be1f",
         hcfcardinal: "#882647",
@@ -134,19 +136,19 @@ export default {
         xxs: ".5rem",
       },
       fontFamily: {
-        "neutra-bold": ["NeutrafaceText-Bold"],
-        "neutra-boldsc": ["NeutrafaceText-BoldSC"],
-        "neutra-boldalt": ["NeutrafaceText-BoldAlt"],
-        "neutra-book": ["NeutrafaceText-Book"],
-        "neutra-booknoambiguity": ["NeutrafaceText-BookNoAmbiguity"],
-        "neutra-booksc": ["NeutrafaceText-BookSC"],
-        "neutra-bookitalic": ["NeutrafaceText-BookItalic"],
-        "neutra-demi": ["NeutrafaceText-Demi"],
-        "neutra-demisc": ["NeutrafaceText-DemiSC"],
-        "neutra-demiitalic": ["NeutrafaceText-DemiItalic"],
-        "neutra-light": ["NeutrafaceText-Light"],
-        "neutra-lightsc": ["NeutrafaceText-LightSC"],
-        "neutra-lightitalic": ["NeutrafaceText-LightItalic"],
+        "neutra-bold": ["NeutrafaceText-Bold", "sans-serif"],
+        "neutra-boldsc": ["NeutrafaceText-BoldSC", "sans-serif"],
+        "neutra-boldalt": ["NeutrafaceText-BoldAlt", "sans-serif"],
+        "neutra-book": ["NeutrafaceText-Book", "sans-serif"],
+        "neutra-booknoambiguity": ["NeutrafaceText-BookNoAmbiguity", "sans-serif"],
+        "neutra-booksc": ["NeutrafaceText-BookSC", "sans-serif"],
+        "neutra-bookitalic": ["NeutrafaceText-BookItalic", "sans-serif"],
+        "neutra-demi": ["NeutrafaceText-Demi", "sans-serif"],
+        "neutra-demisc": ["NeutrafaceText-DemiSC", "sans-serif"],
+        "neutra-demiitalic": ["NeutrafaceText-DemiItalic", "sans-serif"],
+        "neutra-light": ["NeutrafaceText-Light", "sans-serif"],
+        "neutra-lightsc": ["NeutrafaceText-LightSC", "sans-serif"],
+        "neutra-lightitalic": ["NeutrafaceText-LightItalic", "sans-serif"],
       },
       opacity: {
         80: ".8",

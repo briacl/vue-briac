@@ -94,7 +94,18 @@ function PhotoCard({ thumb, full, caption }: { thumb: string; full: string; capt
  * d'une hauteur en pourcentage. En version animée : le cadre se dévoile (clip-path)
  * et la photo glisse légèrement (parallaxe) pendant le défilement.
  */
-function PortraitPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+function PortraitPhoto({
+    src,
+    alt,
+    className = "",
+    zoomable = true,
+}: {
+    src: string;
+    alt: string;
+    className?: string;
+    /** false : photo non cliquable (ni agrandissement, ni curseur « main »). */
+    zoomable?: boolean;
+}) {
     const animated = useContext(AnimatedContext);
     const ref = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -108,9 +119,9 @@ function PortraitPhoto({ src, alt, className = "" }: { src: string; alt: string;
             whileInView={animated ? { clipPath: "inset(0 0 0% 0 round 2rem)" } : undefined}
             viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
             transition={{ duration: 1.2, ease: APPLE_BEZIER }}
-            className={`relative w-full max-w-md mx-auto aspect-[3/4] overflow-hidden rounded-[2rem] cursor-pointer border border-slate-100/80 ${className}`}
+            className={`relative w-full max-w-md mx-auto aspect-[3/4] overflow-hidden rounded-[2rem] border border-slate-100/80 ${zoomable ? "cursor-pointer" : ""} ${className}`}
             style={{ boxShadow: "0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08)" }}
-            onClick={() => lightBox(src)}
+            onClick={zoomable ? () => lightBox(src) : undefined}
         >
             <motion.img
                 src={src}
@@ -215,9 +226,9 @@ export default function HomeLayout({
                     }`}
                 >
                     <Reveal blur className="container mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-12 md:gap-16">
-                        <div className="w-full md:w-7/12 font-['Paris2024']">
-                            <h2 className="text-4xl md:text-6xl font-normal tracking-tighter leading-none">
-                                <span className="bg-gradient-to-br from-[#0075FF] to-[#f336f0] bg-clip-text text-transparent">
+                        <div className="w-full md:w-7/12 font-neutra-book">
+                            <h2 className="text-4xl md:text-6xl font-normal font-neutra-demisc tracking-tighter leading-none">
+                                <span className="bg-gradient-to-br from-brand-start to-brand-end bg-clip-text text-transparent">
                                     Briac Le Meillat
                                 </span>
                             </h2>
@@ -239,7 +250,7 @@ export default function HomeLayout({
                             </p>
                         </div>
                         <div className="w-full md:w-5/12">
-                            <PortraitPhoto src={portrait2906} alt="Briac au travail dans un local technique réseau" />
+                            <PortraitPhoto src={portrait2906} alt="Briac au travail dans un local technique réseau" zoomable={false} />
                         </div>
                     </Reveal>
                 </section>

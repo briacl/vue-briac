@@ -37,7 +37,7 @@ export default function ChapterNav({ chapters }: { chapters: Chapter[] }) {
                             animate={{ scale: isActive ? 1.6 : 1 }}
                             transition={{ duration: 0.3 }}
                             className={`block w-2.5 h-2.5 rounded-full border border-white/70 shadow ${
-                                isActive ? "bg-gradient-to-br from-[#0075FF] to-[#f336f0]" : "bg-zinc-400/80 group-hover:bg-zinc-700"
+                                isActive ? "bg-gradient-to-br from-brand-start to-brand-end" : "bg-zinc-400/80 group-hover:bg-zinc-700"
                             }`}
                         />
                     </button>

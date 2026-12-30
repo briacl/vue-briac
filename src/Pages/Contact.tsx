@@ -26,17 +26,17 @@ const withLineBreaks = (s: string) => escapeHtml(s).replace(/\r?\n/g, "<br>");
 
 const FIELD =
     // border-0 + rounded-none + ring-0 : neutralise le style « encadré » du plugin @tailwindcss/forms, on ne garde que le soulignement
-    "block w-full px-0 py-3 border-0 border-b border-zinc-300 rounded-none bg-transparent text-zinc-900 placeholder-zinc-300 focus:outline-none focus:ring-0 focus:border-[#0075FF] transition-colors text-lg";
-const LABEL = "block text-[11px] uppercase tracking-[0.22em] text-zinc-500 mb-1";
+    "block w-full px-0 py-3 border-0 border-b border-zinc-300 rounded-none bg-transparent text-zinc-900 placeholder-zinc-300 focus:outline-none focus:ring-0 focus:border-brand-start transition-colors text-lg";
+const LABEL = "block text-[11px] font-neutra-demisc tracking-[0.22em] text-zinc-500 mb-1";
 
 function InfoRow({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
     return (
         <div className="flex gap-5">
-            <div className="w-12 h-12 shrink-0 rounded-full bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-[#0075FF]">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-white border border-zinc-200 shadow-sm flex items-center justify-center text-brand-start">
                 {icon}
             </div>
             <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">{title}</p>
+                <p className="text-[11px] font-neutra-demisc tracking-[0.22em] text-zinc-500">{title}</p>
                 <div className="mt-1 text-zinc-900 text-lg">{children}</div>
             </div>
         </div>
@@ -116,7 +116,7 @@ export default function Contact() {
     };
 
     return (
-        <div className="min-h-screen bg-white font-['Paris2024'] flex flex-col overflow-x-clip">
+        <div className="min-h-screen bg-white font-neutra-book flex flex-col overflow-x-clip">
             <Navbar links={[{ label: "Accueil", href: "/" }]} />
 
             <main className="flex-grow flex items-center justify-center px-6 pt-36 pb-24">
@@ -127,9 +127,9 @@ export default function Contact() {
                             initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
                             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                             transition={{ duration: 1, ease: EASE }}
-                            className="text-5xl md:text-7xl tracking-tighter leading-none"
+                            className="text-5xl md:text-7xl font-neutra-demisc tracking-tighter leading-none"
                         >
-                            <span className="bg-gradient-to-br from-[#0075FF] to-[#f336f0] bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-br from-brand-start to-brand-end bg-clip-text text-transparent">
                                 Contact
                             </span>
                         </motion.h1>
@@ -140,7 +140,7 @@ export default function Contact() {
                             className="mt-12 space-y-8"
                         >
                             <InfoRow icon={<Mail size={20} />} title="Email">
-                                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#0075FF] transition-colors break-all">
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-brand-start transition-colors break-all">
                                     {CONTACT_EMAIL}
                                 </a>
                             </InfoRow>
@@ -173,7 +173,7 @@ export default function Contact() {
                                         <CheckCircle className="h-10 w-10 text-green-500" />
                                     </div>
                                     <div>
-                                        <h2 className="text-2xl text-zinc-900 mb-2">Message envoyé</h2>
+                                        <h2 className="text-2xl font-neutra-demisc text-zinc-900 mb-2">Message envoyé</h2>
                                         <p className="text-zinc-500">Je vous répondrai dès que possible.</p>
                                     </div>
                                     <button
@@ -182,7 +182,7 @@ export default function Contact() {
                                             openedAt.current = Date.now();
                                             setStatus("idle");
                                         }}
-                                        className="text-sm text-[#0075FF] hover:underline"
+                                        className="text-sm text-brand-start hover:underline"
                                     >
                                         Envoyer un autre message
                                     </button>
@@ -247,7 +247,7 @@ export default function Contact() {
                                     <button
                                         type="submit"
                                         disabled={status === "sending"}
-                                        className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-full text-white bg-zinc-900 hover:bg-[#0075FF] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-base disabled:opacity-50 disabled:hover:scale-100"
+                                        className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-full text-white bg-zinc-900 hover:bg-brand-start hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-base font-neutra-demisc disabled:opacity-50 disabled:hover:scale-100"
                                     >
                                         {status === "sending" ? (
                                             <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

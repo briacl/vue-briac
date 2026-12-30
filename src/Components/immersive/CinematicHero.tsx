@@ -8,7 +8,7 @@ import { useRamp } from "./useRamp";
 const VIDEO_SRC =
     "https://player.vimeo.com/video/692728254?h=ff2123effc&background=1&autoplay=1&loop=1&muted=1&autopause=0";
 
-const GRADIENT_TEXT = "bg-gradient-to-br from-[#6db3ff] to-[#f36bf0] bg-clip-text text-transparent";
+const GRADIENT_TEXT = "bg-gradient-to-br from-brand-start-soft to-brand-end-soft bg-clip-text text-transparent";
 
 type Range = [number, number, number, number];
 type Mode = "first" | "mid" | "last";

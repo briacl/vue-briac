@@ -10,8 +10,9 @@ const NAV_LINKS: NavbarAnchor[] = [
     { label: "IUT", href: "#etape-2" },
     { label: "Eiffage", href: "#etape-3" },
     { label: "McFly", href: "#etape-4" },
-    { label: "Parapente", href: "#etape-5" },
-    { label: "Montagne", href: "#etape-6" },
+    { label: "Harnes", href: "#etape-5" },
+    { label: "Parapente", href: "#etape-6" },
+    { label: "Montagne", href: "#etape-7" },
 ];
 
 // Le bouton « Contact » de la navbar mène à la page /contact (seule autre page liée depuis l'accueil).
@@ -19,7 +20,7 @@ const CONTACT_HREF = "/contact";
 
 /**
  * Page d'accueil officielle — « Mon parcours, une évolution » :
- * présentation, puis 7 étapes en une scène. Le bouton « étape suivante » (en bas) enchaîne les épisodes.
+ * présentation, puis 8 étapes en une scène. Le bouton « étape suivante » (en bas) enchaîne les épisodes.
  */
 export default function Home() {
     return (

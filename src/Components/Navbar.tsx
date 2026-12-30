@@ -72,14 +72,14 @@ export default function Navbar({ links, contactHref }: { links?: NavbarAnchor[];
                 className="flex items-center gap-1 hover:opacity-80 transition-opacity whitespace-nowrap"
             >
                 <span
-                    className="font-['Paris2024'] uppercase bg-gradient-to-br from-[#0075FF] to-[#f336f0] bg-clip-text text-transparent"
+                    className="font-neutra-demisc bg-gradient-to-br from-brand-start to-brand-end bg-clip-text text-transparent"
                     style={{ fontSize: "1rem", letterSpacing: "0.15em" }}
                 >
                     Briac Le Meillat
                 </span>
             </Link>
 
-            <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[13px] font-semibold text-gray-500">
+            <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[13px] font-neutra-demisc text-gray-500">
                 {items.map((item) => renderItem(item, LINK_CLASS))}
             </div>
 
@@ -98,7 +98,7 @@ export default function Navbar({ links, contactHref }: { links?: NavbarAnchor[];
                 {contactHref && (
                     <Link
                         to={contactHref}
-                        className="hidden md:inline-flex items-center h-10 px-5 rounded-full border border-zinc-900/20 text-[13px] font-semibold tracking-wide text-zinc-900 transition-colors duration-300 hover:bg-zinc-900 hover:text-white"
+                        className="hidden md:inline-flex items-center h-10 px-5 rounded-full border border-zinc-900/20 text-[13px] font-neutra-demisc tracking-wide text-zinc-900 transition-colors duration-300 hover:bg-zinc-900 hover:text-white"
                     >
                         Contact
                     </Link>
@@ -128,9 +128,9 @@ export default function Navbar({ links, contactHref }: { links?: NavbarAnchor[];
                         exit={{ opacity: 0, y: -20, scale: 0.95 }}
                         className="absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-gray-100 p-8 flex flex-col gap-6 md:hidden z-[110]"
                     >
-                        {items.map((item) => renderItem(item, "text-2xl font-bold text-gray-900"))}
+                        {items.map((item) => renderItem(item, "text-2xl font-neutra-demisc text-gray-900"))}
                         {contactHref && (
-                            <Link to={contactHref} className="text-2xl font-bold text-gray-900" onClick={() => setIsMenuOpen(false)}>
+                            <Link to={contactHref} className="text-2xl font-neutra-demisc text-gray-900" onClick={() => setIsMenuOpen(false)}>
                                 Contact
                             </Link>
                         )}

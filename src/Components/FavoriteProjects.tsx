@@ -75,7 +75,7 @@ export default function FavoriteProjects() {
                                 )}
                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500" />
                             </div>
-                            <h3 className="text-center text-zinc-800 text-lg group-hover:text-[#0075FF] transition-colors duration-300">
+                            <h3 className="text-center text-zinc-800 text-lg group-hover:text-brand-start transition-colors duration-300">
                                 {project.title}
                             </h3>
                         </motion.a>

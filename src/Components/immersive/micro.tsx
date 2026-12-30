@@ -11,7 +11,7 @@ export function ScrollProgressBar() {
         <motion.div
             aria-hidden="true"
             style={{ scaleX }}
-            className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[130] bg-gradient-to-r from-[#0075FF] to-[#f336f0]"
+            className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[130] bg-gradient-to-r from-brand-start to-brand-end"
         />
     );
 }
@@ -95,7 +95,7 @@ export function StatsStrip({ stats }: { stats: { value: number; label: string }[
                     <div key={stat.label} className="text-center">
                         <Counter
                             value={stat.value}
-                            className="text-6xl md:text-7xl tracking-tighter bg-gradient-to-br from-[#0075FF] to-[#f336f0] bg-clip-text text-transparent"
+                            className="text-6xl md:text-7xl tracking-tighter bg-gradient-to-br from-brand-start to-brand-end bg-clip-text text-transparent"
                         />
                         <p className="mt-3 text-sm md:text-base tracking-wide text-zinc-600">{stat.label}</p>
                     </div>

@@ -30,7 +30,7 @@ const W = 1 / COUNT; // largeur de la fenêtre de scroll d'un titre
 /** Position (0 → 1 sur toute la scène) d'une fraction `f` (0 → 1) de la fenêtre du titre `i`. */
 const at = (i: number, f: number) => i * W + f * W;
 
-const GRADIENT_TEXT = "bg-gradient-to-br from-[#6db3ff] to-[#f36bf0] bg-clip-text text-transparent";
+const GRADIENT_TEXT = "bg-gradient-to-br from-brand-start-soft to-brand-end-soft bg-clip-text text-transparent";
 const HEADLINE = "text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tighter leading-[0.95] text-center";
 const SUB = "mt-6 text-xs sm:text-sm tracking-[0.3em] uppercase text-center";
 const LAYER = "absolute inset-0 flex flex-col items-center justify-center px-6 pointer-events-none";
