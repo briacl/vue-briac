@@ -1,35 +1,14 @@
-/*!
-=========================================================
-© Briac & friends
-=========================================================
-This website use:
-- Vite, Vue3, FontAwesome 6, TailwindCss 3
-- And many others
-*/
 import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
+import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
-
-  plugins: [
-    vue(),
-  ],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "~": path.resolve(__dirname, "./node_modules"),
-      "§": path.resolve(__dirname, "./"),
+    plugins: [react()],
+    resolve: {
+        alias: {
+            "@": path.resolve(__dirname, "./src"),
+        },
     },
-  },
-  build: {
-    // minify: "terser",
-    // terserOptions: {},
-    rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, "index.html"),
-      },
-    },
-  },
-  optimizeDeps: { include: ["lodash.throttle", "lodash.orderby"] },
+    // Le backup autonome de l'ancienne page d'accueil a son propre projet
+    server: { watch: { ignored: ["**/backup-accueil-original/**"] } },
 });

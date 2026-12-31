@@ -1,46 +1,41 @@
 {
-  "name": "vue-briac",
-  "homepage": "https://www.briac.cf",
-  "version": "1.1.0",
-  "description": "Vue Notus - A free Tailwind CSS and VueJS UI Kit and Admin by Creative Tim.",
-  "repository": "https://github.com/briacl/vue-briac",
-  "license": "GPLv3",
-  "type": "module",
-  "scripts": {
-    "serve": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@cloudinary/url-gen": "^1.8.7",
-    "@popperjs/core": "^2.11.6",
-    "basiclightbox": "^5.0.4",
-    "chart.js": "^4.1.1",
-    "core-js": "^3.27.0",
-    "gulp": "^4.0.2",
-    "gulp-append-prepend": "^1.0.9",
-    "tailwindcss": "^3.2.4",
-    "vue": "^3.2.45",
-    "vue-router": "4.1.6"
-  },
-  "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^5.0.0",
-    "@sctg/fontminify": "^1.0.4",
-    "@tailwindcss/forms": "^0.5.3",
-    "@tailwindcss/typography": "0.5.8",
-    "@types/glob": "^8.0.0",
-    "@types/gulp": "^4.0.10",
-    "@vitejs/plugin-vue": "^4.0.0",
-    "autoprefixer": "^10.4.13",
-    "gulp": "^4.0.2",
-    "gulp-append-prepend": "^1.0.9",
-    "gulp-replace": "^1.1.4",
-    "postcss": "^8.4.20",
-    "postcss-purgefonts": "^1.0.2",
-    "sass": "^1.57.1",
-    "tailwindcss": "^3.2.4",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.9.4",
-    "vite": "^4.0.3"
-  }
+    "name": "vue-briac",
+    "version": "2.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Portfolio de Briac Le Meillat",
+    "license": "GPL-3.0",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "dev": "vite",
+        "serve": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@cloudinary/url-gen": "^1.8.7",
+        "@heroui/react": "^2.8.7",
+        "@heroui/theme": "^2.4.25",
+        "basiclightbox": "^5.0.4",
+        "framer-motion": "^12.24.10",
+        "lucide-react": "^0.562.0",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-router-dom": "^6.20.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.3",
+        "@tailwindcss/typography": "0.5.8",
+        "@types/node": "^22.0.0",
+        "@types/react": "^18.0.28",
+        "@types/react-dom": "^18.0.10",
+        "@vitejs/plugin-react": "^4.2.0",
+        "autoprefixer": "^10.4.12",
+        "postcss": "^8.4.31",
+        "tailwindcss": "^3.2.1",
+        "typescript": "^5.0.2",
+        "vite": "^7.0.7"
+    }
 }

@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Mode clair */
+    --bg-primary: #fafafa;
+    --text-primary: #111111;
+    --text-secondary: #374151;
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --accent-primary: #0075ff;
+    --accent-secondary: #f336f0;
+}
+
+.dark {
+    /* Mode sombre */
+    --bg-primary: #111111;
+    --text-primary: #fafafa;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(15, 23, 42, 0.6);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #00f2ff;
+    --accent-secondary: #0055ff;
+}
+
+@font-face {
+    font-family: 'Paris2024';
+    src: url('../assets/fonts/Paris2024-Variable.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../assets/fonts/Montserrat-Regular.ttf') format('truetype');
+}
+
+/* Neutraface Text : les 13 variantes, une famille chacune, appelées par les classes `font-neutra-*`
+   (tailwind.config.js) : font-neutra-book, font-neutra-demisc, font-neutra-bookitalic, etc.
+   Avant la mise en ligne, ne garder que les variantes réellement utilisées (poids du site). */
+@font-face { font-family: 'NeutrafaceText-Light'; src: url('../assets/fonts/NeutrafaceText-Light.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-LightItalic'; src: url('../assets/fonts/NeutrafaceText-LightItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-LightSC'; src: url('../assets/fonts/NeutrafaceText-LightSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Book'; src: url('../assets/fonts/NeutrafaceText-Book.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookItalic'; src: url('../assets/fonts/NeutrafaceText-BookItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookSC'; src: url('../assets/fonts/NeutrafaceText-BookSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BookNoAmbiguity'; src: url('../assets/fonts/NeutrafaceText-BookNoAmbiguity.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Demi'; src: url('../assets/fonts/NeutrafaceText-Demi.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-DemiItalic'; src: url('../assets/fonts/NeutrafaceText-DemiItalic.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-DemiSC'; src: url('../assets/fonts/NeutrafaceText-DemiSC.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-Bold'; src: url('../assets/fonts/NeutrafaceText-Bold.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BoldAlt'; src: url('../assets/fonts/NeutrafaceText-BoldAlt.otf') format('opentype'); }
+@font-face { font-family: 'NeutrafaceText-BoldSC'; src: url('../assets/fonts/NeutrafaceText-BoldSC.otf') format('opentype'); }
+
+/* basicLightbox */
+.basicLightbox {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0.01;
+    transition: opacity 0.4s ease;
+    z-index: 1000;
+    will-change: opacity;
+}
+
+.basicLightbox--visible {
+    opacity: 1;
+}
+
+.basicLightbox__placeholder {
+    max-width: 100%;
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+    z-index: 1;
+    will-change: transform;
+}
+
+.basicLightbox__placeholder > iframe:first-child:last-child,
+.basicLightbox__placeholder > img:first-child:last-child,
+.basicLightbox__placeholder > video:first-child:last-child {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    max-width: 95%;
+    max-height: 95%;
+    border-radius: 1rem;
+}
+
+.basicLightbox__placeholder > iframe:first-child:last-child,
+.basicLightbox__placeholder > video:first-child:last-child {
+    pointer-events: auto;
+}
+
+.basicLightbox__placeholder > img:first-child:last-child,
+.basicLightbox__placeholder > video:first-child:last-child {
+    width: auto;
+    height: auto;
+}
+
+.basicLightbox--iframe .basicLightbox__placeholder,
+.basicLightbox--img .basicLightbox__placeholder,
+.basicLightbox--video .basicLightbox__placeholder {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.basicLightbox--visible .basicLightbox__placeholder {
+    transform: scale(1);
+}
+
+/* Vidéos Vimeo en perspective (grand écran) */
+@media (min-width: 1024px) {
+    .vimeog {
+        transform: scale(1) perspective(1040px) rotateY(11deg);
+    }
+
+    .vimeod {
+        transform: scale(1) perspective(1040px) rotateY(-11deg);
+    }
+}

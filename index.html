@@ -14,8 +14,11 @@
   <meta name="msapplication-TileColor" content="#2b5797">
   <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml">
   <meta name="theme-color" content="#ffffff">
+  <!-- Polices vues seulement dans les diapos du parcours : préchargées pour être prêtes à l'arrivée -->
+  <link rel="preload" href="/src/assets/fonts/NeutrafaceText-Light.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/src/assets/fonts/NeutrafaceText-BookItalic.otf" as="font" type="font/otf" crossorigin>
   <title>
-    Briac - Images, Montagne et Parapente
+    Briac Le Meillat — Réseaux &amp; Montagne
   </title>
 </head>
 
@@ -23,8 +26,8 @@
   <noscript>
     <strong>Désolé sans javascript ça ne fonctionne pas.</strong>
   </noscript>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 
 </html>
