@@ -232,25 +232,31 @@ export default function HomeLayout({
                                     Briac Le Meillat
                                 </span>
                             </h2>
-                            <p className="mt-8 text-xl md:text-2xl leading-snug text-zinc-900">
+                            <p className="mt-8 md:[@media(max-height:800px)]:mt-4 md:[@media(max-height:800px)]:mt-2 text-xl md:text-2xl md:[@media(max-height:800px)]:text-lg md:[@media(max-height:800px)]:text-lg leading-snug text-zinc-900">
                                 <WordReveal
                                     text={
                                         "Étudiant en 2ème année de Réseaux & Télécom\nà l'IUT de Béthune\nfaisant partie de l'Université d'Artois"
                                     }
                                 />
                             </p>
-                            <p className="mt-4 text-xl md:text-2xl leading-snug text-zinc-900">
+                            <p className="mt-4 md:[@media(max-height:800px)]:mt-2 text-xl md:text-2xl md:[@media(max-height:800px)]:text-lg leading-snug text-zinc-900">
                                 <WordReveal
                                     delayOffset={14}
-                                    text="J'ai été stagiaire en réseaux chez Multivrac, et SCTG Development pour Eiffage Énergies ainsi que McFly Parapente"
+                                    text="J'ai été stagiaire en réseaux chez Multivrac puis Eiffage Énergies (SCTG Développement), développeur web pour Chamonix McFly (SCTG Développement), et à nouveau stagiaire en réseaux au Centre Nautique de Harnes (SCTG Développement)."
                                 />
                             </p>
-                            <p className="mt-4 text-xl md:text-2xl leading-snug text-zinc-900">
+                            <p className="mt-4 md:[@media(max-height:800px)]:mt-2 text-xl md:text-2xl md:[@media(max-height:800px)]:text-lg leading-snug text-zinc-900">
                                 <WordReveal delayOffset={32} text="Je vis 4 mois/an aux Contamines" />
+                            </p>
+                            <p className="mt-6 md:[@media(max-height:800px)]:mt-3 text-xl md:text-2xl md:[@media(max-height:800px)]:text-lg leading-snug text-zinc-900 font-neutra-demi">
+                                <WordReveal delayOffset={38} text="Je recherche un stage de technicien réseaux de 11 semaines, d'avril à juin 2027." />
+                            </p>
+                            <p className="mt-2 text-base md:text-lg text-zinc-600">
+                                <WordReveal delayOffset={52} text="Anglais : bon niveau scolaire · Permis B, véhicule personnel" />
                             </p>
                         </div>
                         <div className="w-full md:w-5/12">
-                            <PortraitPhoto src={portrait2906} alt="Briac au travail dans un local technique réseau" zoomable={false} />
+                            <PortraitPhoto src={portrait2906} alt="Briac au travail dans un local technique réseau" zoomable={false} className="md:max-w-[min(28rem,50svh)]" />
                         </div>
                     </Reveal>
                 </section>

@@ -5,7 +5,7 @@ import Navbar from "@/Components/Navbar";
 import Footer from "@/Components/Footer";
 
 /** Adresse affichée sur la page et proposée en secours si l'envoi échoue. */
-const CONTACT_EMAIL = "briac.le.meillat@gmail.com";
+const CONTACT_EMAIL = "briac@lecugnonnet.fr";
 /** Origine indiquée dans le mail reçu (visible de moi seul). */
 const SITE = "briac.pp.ua";
 
