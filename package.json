@@ -23,7 +23,7 @@
         "lucide-react": "^0.562.0",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
-        "react-router-dom": "^6.20.0"
+        "react-router-dom": "^7.18.8"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.3",
