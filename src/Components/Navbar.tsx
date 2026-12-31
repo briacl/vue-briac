@@ -31,6 +31,12 @@ export default function Navbar({ links, contactHref }: { links?: NavbarAnchor[];
 
     const goToAnchor = (href: string) => (e: React.MouseEvent) => {
         setIsMenuOpen(false);
+        // « Profil » = tout début du site, comme le logo
+        if (href === "#profil") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
         const target = document.getElementById(href.replace("#", ""));
         if (target) {
             e.preventDefault();

@@ -70,18 +70,17 @@ export default function NextStepButton() {
                                 <ArrowDown size={18} />
                             </motion.span>
                         </span>
-                        <AnimatePresence mode="wait">
-                            <motion.span
-                                key={next.label}
-                                initial={{ opacity: 0, y: 6 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -6 }}
-                                transition={{ duration: 0.25 }}
-                                className="text-xs tracking-[0.22em] font-neutra-demisc text-zinc-800 min-w-[5.5rem] text-left"
-                            >
-                                {next.label}
-                            </motion.span>
-                        </AnimatePresence>
+                        {/* Animation d'entrée seulement : avec une sortie (`mode="wait"`), le libellé restait bloqué sur une
+                            étape intermédiaire quand le défilement en traversait plusieurs d'un coup. */}
+                        <motion.span
+                            key={next.label}
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="text-xs tracking-[0.22em] font-neutra-demisc text-zinc-800 min-w-[5.5rem] text-left"
+                        >
+                            {next.label}
+                        </motion.span>
                     </motion.button>
                 )}
             </AnimatePresence>

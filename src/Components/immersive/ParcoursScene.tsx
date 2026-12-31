@@ -461,7 +461,7 @@ function FinaleLayer({ image, index, progress }: { image: string; index: number;
             <motion.img src={image} alt="La vallée des Contamines" style={{ scale: zoom }} className="absolute inset-0 w-full h-full object-cover brightness-[0.62]" />
             {/* Pied de page : fond noir qui s'estompe vers le haut, copyright */}
             <div className="absolute inset-x-0 bottom-0 h-44 md:h-52 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none" />
-            <p className="absolute inset-x-0 bottom-6 md:bottom-8 text-center text-xs md:text-sm tracking-wide text-white/70 pointer-events-none">
+            <p className="absolute inset-x-0 bottom-6 md:bottom-8 text-center text-xs md:text-sm tracking-wide font-neutra-demisc text-white/70 pointer-events-none">
                 Copyright © {new Date().getFullYear()} Briac Le Meillat
             </p>
         </div>
@@ -592,12 +592,7 @@ function StageText({ stage, onOpenImage }: { stage: SplitStage | GalleryStage; o
     const hardware = stage.kind === "split" ? stage.hardware : undefined;
 
     return (
-        <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -12, filter: "blur(8px)" }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="max-w-xl font-neutra-book"
-        >
+        <div className="max-w-xl font-neutra-book">
             <p className={`text-xs md:text-sm tracking-widest font-neutra-bookitalic ${soft}`}>{stage.kicker}</p>
             <h3 className={`mt-2 text-2xl md:text-5xl tracking-tight leading-tight font-neutra-demisc ${strong}`}>
                 <WordReveal text={stage.title} />
@@ -667,7 +662,7 @@ function StageText({ stage, onOpenImage }: { stage: SplitStage | GalleryStage; o
                     </div>
                 </div>
             ))}
-        </motion.div>
+        </div>
     );
 }
 
@@ -702,7 +697,7 @@ function ImageCredits({ credits }: { credits: { label: string; href: string }[] 
 /** Étape finale : uniquement le bouton « Contact », centré sur la photo. */
 function FinaleText() {
     return (
-        <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0, filter: "blur(8px)" }} transition={{ duration: 0.4 }} className="text-center text-white">
+        <div className="text-center text-white">
             <Appear delay={0.3}>
                 <Link
                     to="/contact"
@@ -711,7 +706,7 @@ function FinaleText() {
                     Contact
                 </Link>
             </Appear>
-        </motion.div>
+        </div>
     );
 }
 
@@ -836,12 +831,12 @@ export default function ParcoursScene() {
                         current?.kind === "finale" ? "items-center justify-center" : "items-start md:items-center md:w-1/2"
                     }`}
                 >
-                    <AnimatePresence mode="wait">
-                        {current && current.kind !== "finale" && (
-                            <StageText key={active} stage={current} onOpenImage={(src, alt) => setViewer({ src, alt })} />
-                        )}
-                        {current && current.kind === "finale" && <FinaleText key={active} />}
-                    </AnimatePresence>
+                    {/* Sans animation de sortie : avec `mode="wait"`, le texte restait bloqué sur une étape
+                        intermédiaire quand on en traversait plusieurs d'un coup (navbar, logo). */}
+                    {current && current.kind !== "finale" && (
+                        <StageText key={active} stage={current} onOpenImage={(src, alt) => setViewer({ src, alt })} />
+                    )}
+                    {current && current.kind === "finale" && <FinaleText key={active} />}
                 </div>
                 {current?.kind === "split" && current.credits && <ImageCredits key={active} credits={current.credits} />}
             </div>
